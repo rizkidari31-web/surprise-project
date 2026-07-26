@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kamu 🤍</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Tema Custom: ganti nama font di sini kalau customer minta font lain -->
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+</head>
+<body>
+
+<!-- SCENE 0 — PASSWORD GATE -->
+<section id="password-scene" class="scene">
+  <div class="paper-texture"></div>
+  <div class="opening-card">
+    <div class="seal">
+      <svg viewBox="0 0 64 64" width="48" height="48"><path fill="currentColor" d="M32 28V22a10 10 0 10-20 0v6h-2a2 2 0 00-2 2v22a2 2 0 002 2h32a2 2 0 002-2V30a2 2 0 00-2-2h-2zm-14-6a6 6 0 1112 0v6H18v-6z"/></svg>
+    </div>
+    <p class="eyebrow">rahasia untuk</p>
+    <h1 class="hello-name" id="pw-recipient-name">Sayang</h1>
+    <p class="opening-question">Masukkan kata sandi untuk membuka</p>
+    <input type="password" id="password-input" class="password-input" placeholder="Kata sandi" autocomplete="off">
+    <div class="opening-actions">
+      <button class="btn btn-primary" id="btn-unlock">Buka 🔓</button>
+    </div>
+    <p class="opening-note" id="password-note"></p>
+  </div>
+</section>
+
+<!-- SCENE 1 — OPENING GATE -->
+<section id="opening-scene" class="scene hidden">
+  <div class="paper-texture"></div>
+  <canvas id="fireworks-canvas" class="fireworks-canvas hidden"></canvas>
+  <div class="opening-card">
+    <div class="seal" id="seal">
+      <svg viewBox="0 0 64 64" width="56" height="56">
+        <path fill="currentColor" d="M32 6C20 6 10 16 10 28c0 16 22 30 22 30s22-14 22-30C54 16 44 6 32 6zm0 8a6 6 0 110 12 6 6 0 010-12z"/>
+        <circle cx="32" cy="20" r="4" fill="#FAF3EC"/>
+      </svg>
+    </div>
+    <p class="eyebrow" id="eyebrow-text">sebuah kejutan kecil untuk</p>
+    <h1 class="hello-name" id="recipient-name">Sayang</h1>
+    <p class="opening-question" id="opening-question">Mau buka hadiah ulang tahunmu?</p>
+    <div class="opening-actions">
+      <button class="btn btn-primary" id="btn-yes">Ya, buka&nbsp;🤍</button>
+      <button class="btn btn-ghost" id="btn-no">Nanti dulu</button>
+    </div>
+    <p class="opening-note" id="opening-note"></p>
+  </div>
+</section>
+
+<!-- SCENE 2 — MAIN CONTENT -->
+<section id="main-scene" class="scene hidden">
+
+  <header class="main-header">
+    <p class="eyebrow" id="main-eyebrow">happy anniversary</p>
+    <h1 class="main-title" id="main-title">Untuk Kamu</h1>
+  </header>
+
+  <section class="block" id="countdown-block">
+    <h2 class="block-title">Menuju Hari Bahagiamu</h2>
+    <div class="countdown" id="countdown">
+      <div class="c-box"><span id="cd-days">00</span><label>Hari</label></div>
+      <div class="c-box"><span id="cd-hours">00</span><label>Jam</label></div>
+      <div class="c-box"><span id="cd-mins">00</span><label>Menit</label></div>
+      <div class="c-box"><span id="cd-secs">00</span><label>Detik</label></div>
+    </div>
+    <p class="countdown-done hidden" id="countdown-done">Hari ini adalah harinya! 🎉</p>
+  </section>
+
+  <!-- HUB lengkap — semua fitur Exclusive -->
+  <section class="block hub-block">
+    <h2 class="block-title">Ini Semua untuk Kamu</h2>
+    <div class="hub-grid" id="hub-grid">
+      <button class="hub-card" data-target="modal-gallery"><span class="hub-icon">🖼️</span><span>Galeri Foto</span></button>
+      <button class="hub-card" data-target="modal-video"><span class="hub-icon">🎬</span><span>Video</span></button>
+      <button class="hub-card" data-target="modal-letter"><span class="hub-icon">💌</span><span>Surat Cinta</span></button>
+      <button class="hub-card" data-target="modal-timeline"><span class="hub-icon">🕰️</span><span>Cerita Kita</span></button>
+      <button class="hub-card" data-target="modal-quiz"><span class="hub-icon">❓</span><span>Couple Quiz</span></button>
+      <button class="hub-card" data-target="modal-map"><span class="hub-icon">📍</span><span>Lokasi</span></button>
+    </div>
+  </section>
+
+  <section class="block">
+    <button class="btn btn-ghost" id="btn-fireworks">🎆 Nyalakan Kembang Api</button>
+  </section>
+
+  <footer class="main-footer"><p>dibuat dengan 🤍</p></footer>
+</section>
+
+<!-- MODALS -->
+<div class="modal hidden" id="modal-gallery">
+  <div class="modal-card">
+    <button class="modal-close" data-close>&times;</button>
+    <h2 class="block-title">Sedikit Kenangan Kita</h2>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</div>
+
+<div class="modal hidden" id="modal-video">
+  <div class="modal-card">
+    <button class="modal-close" data-close>&times;</button>
+    <h2 class="block-title">Sebuah Video Untukmu</h2>
+    <video id="tribute-video" class="tribute-video" controls playsinline></video>
+  </div>
+</div>
+
+<div class="modal hidden" id="modal-letter">
+  <div class="modal-card">
+    <button class="modal-close" data-close>&times;</button>
+    <div id="envelope" class="envelope">
+      <div class="envelope-icon">💌</div>
+      <p>Ketuk untuk membuka surat</p>
+    </div>
+    <div id="letter-content" class="letter-card hidden">
+      <p id="greeting-message" class="letter-text"></p>
+      <p class="letter-signoff" id="greeting-signature">— dengan sayang</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="modal-timeline">
+  <div class="modal-card">
+    <button class="modal-close" data-close>&times;</button>
+    <h2 class="block-title">Cerita Kita</h2>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</div>
+
+<div class="modal hidden" id="modal-quiz">
+  <div class="modal-card">
+    <button class="modal-close" data-close>&times;</button>
+    <h2 class="block-title">Couple Quiz</h2>
+    <div id="quiz-body"></div>
+  </div>
+</div>
+
+<div class="modal hidden" id="modal-map">
+  <div class="modal-card">
+    <button class="modal-close" data-close>&times;</button>
+    <h2 class="block-title">Sampai Jumpa di Sini</h2>
+    <div class="map-wrap">
+      <iframe id="map-frame" width="100%" height="300" style="border:0;border-radius:12px" loading="lazy" allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
+
+<button id="music-toggle" class="music-btn" aria-label="Putar musik">🎵</button>
+<audio id="bg-music" loop preload="none"></audio>
+
+<div id="lightbox" class="lightbox hidden">
+  <button id="lightbox-close" class="lightbox-close" aria-label="Tutup">&times;</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

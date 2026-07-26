@@ -1,0 +1,1 @@
+Taruh file kamu di sini (nama file harus sesuai dengan yang ditulis di CONFIG dalam script.js)
